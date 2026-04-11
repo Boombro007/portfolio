@@ -1,11 +1,473 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My First Page</title>
-</head>
-<body>
-    <h1>HELLO WORLD!</h1>
-</body>
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio CV</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Source Serif 4', Georgia, serif; }
+    .font-display { font-family: 'Syne', sans-serif; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+
+    .skill-bar-fill {
+      transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      width: 0%;
+    }
+    .skill-bar-fill.active { width: var(--bar-width); }
+
+    .project-card {
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+    }
+
+    .section-reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .section-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="w-full h-full overflow-auto" style="background-color: #0a0a0f; color: #e8e4df;"><!-- Navigation -->
+   <nav id="main-nav" class="fixed top-0 left-0 w-full z-50 transition-all duration-500" style="background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(232,228,223,0.06);">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between"><a href="#home" class="font-display font-800 text-lg tracking-tight" id="nav-name" style="color: #c9f06b;">B.P.</a>
+     <div class="hidden md:flex items-center gap-8"><a href="#home" class="nav-link font-display text-sm tracking-wide" style="color: #e8e4df;">Home</a> <a href="#about" class="nav-link font-display text-sm tracking-wide" style="color: #e8e4df;">About</a> <a href="#skills" class="nav-link font-display text-sm tracking-wide" style="color: #e8e4df;">Skills</a> <a href="#projects" class="nav-link font-display text-sm tracking-wide" style="color: #e8e4df;">Projects</a> <a href="Bhavyacv.pdf" download class="...pdf" class="nav-link font-display text-sm tracking-wide" style="color: #e8e4df;">Resume</a> <a href="#contact" class="nav-link font-display text-sm tracking-wide" style="color: #e8e4df;">Contact</a>
+     </div><button id="mobile-toggle" class="md:hidden" style="color: #e8e4df;" aria-label="Toggle menu"> <i data-lucide="menu" style="width:24px;height:24px;"></i> </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-3"><a href="#home" class="font-display text-sm py-1" style="color: #e8e4df;">Home</a> <a href="#about" class="font-display text-sm py-1" style="color: #e8e4df;">About</a> <a href="#skills" class="font-display text-sm py-1" style="color: #e8e4df;">Skills</a> <a href="#projects" class="font-display text-sm py-1" style="color: #e8e4df;">Projects</a> <a href="#resume" class="font-display text-sm py-1" style="color: #e8e4df;">Resume</a> <a href="#contact" class="font-display text-sm py-1" style="color: #e8e4df;">Contact</a>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="home" class="min-h-full flex items-center px-6 pt-24 pb-16" style="background: radial-gradient(ellipse at 20% 50%, rgba(201,240,107,0.06) 0%, transparent 60%);">
+    <div class="max-w-6xl mx-auto w-full hero-grid">
+     <div>
+      <p class="font-display text-sm tracking-widest uppercase mb-4 animate-fade-up" style="color: #c9f06b;">Software Engineer</p>
+      <h1 id="hero-name" class="font-display font-800 text-5xl md:text-7xl leading-tight mb-6 animate-fade-up delay-1" style="color: #e8e4df;">Bhavya<br>
+       Patel</h1>
+      <p id="hero-tagline" class="text-xl md:text-2xl mb-4 animate-fade-up delay-2" style="color: rgba(232,228,223,0.7);">Building the bridge between hardware and software.</p>
+      <p id="hero-intro" class="text-base leading-relaxed mb-8 animate-fade-up delay-3" style="color: rgba(232,228,223,0.5); max-width: 480px;">I am an engineering student focused on embedded systems, C++, Arduino, and ESP32. 
+                                                                                                                                                    I enjoy building real-world projects like home security systems and sensor-based automation.</p>
+      <div class="flex flex-wrap gap-4 animate-fade-up delay-4"><a href="#projects" class="font-display font-600 text-sm px-6 py-3 rounded-full inline-flex items-center gap-2 transition-all duration-300 hover:scale-105" style="background: #c9f06b; color: #0a0a0f;"> <i data-lucide="folder-open" style="width:16px;height:16px;"></i> View Projects </a> <a href="#contact" class="font-display font-600 text-sm px-6 py-3 rounded-full inline-flex items-center gap-2 transition-all duration-300 hover:scale-105" style="border: 1px solid rgba(232,228,223,0.2); color: #e8e4df;"> <i data-lucide="mail" style="width:16px;height:16px;"></i> Get in Touch </a>
+      </div>
+     </div>
+     <div class="flex justify-center animate-fade-up delay-3">
+      <div class="relative">
+       <div class="w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden flex items-center justify-center" style="background: linear-gradient(135deg, #c9f06b 0%, #0a0a0f 100%); border: 2px solid rgba(201,240,107,0.2);">
+        <svg viewbox="0 0 120 120" class="w-32 h-32 md:w-40 md:h-40" style="color: rgba(10,10,15,0.5);"><circle cx="60" cy="45" r="20" fill="currentColor" /> <ellipse cx="60" cy="95" rx="35" ry="22" fill="currentColor" />
+        </svg>
+       </div>
+       <div class="absolute -bottom-3 -right-3 w-20 h-20 rounded-xl flex items-center justify-center font-display font-700 text-xs" style="background: #161620; border: 1px solid rgba(201,240,107,0.3); color: #c9f06b;">
+        <div class="text-center">
+         <div class="text-lg">
+          3+
+         </div>
+         <div style="color: rgba(232,228,223,0.5); font-size: 9px;">
+          YEARS
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="section-reveal px-6 py-24" style="background: #0e0e14;">
+    <div class="max-w-4xl mx-auto">
+     <div class="flex items-center gap-3 mb-2"><i data-lucide="user" style="width:18px;height:18px;color:#c9f06b;"></i>
+      <p class="font-display text-sm tracking-widest uppercase" style="color: #c9f06b;">About Me</p>
+     </div>
+     <h2 class="font-display font-800 text-3xl md:text-5xl mb-10" style="color: #e8e4df;">Crafting the future,<br>
+      one circuit at a time.</h2>
+     <div class="grid md:grid-cols-2 gap-10">
+      <div>
+       <p id="about-text" class="text-base leading-relaxed mb-6" style="color: rgba(232,228,223,0.65);">I'm a Information Technology student with a deep fascination for the intersection of software and hardware. From programming microcontrollers to designing home automation systems, I thrive on turning ideas into tangible, working prototypes. My journey started with blinking an LED on an Arduino — and I never looked back.</p>
+       <p class="text-base leading-relaxed" style="color: rgba(232,228,223,0.65);">When I'm not coding, you'll find me tinkering with electronics, reading about emerging tech, or contributing to open-source projects.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+       <div class="p-5 rounded-xl" style="background: rgba(201,240,107,0.04); border: 1px solid rgba(201,240,107,0.1);"><i data-lucide="graduation-cap" style="width:24px;height:24px;color:#c9f06b;" class="mb-3"></i>
+        <p class="font-display font-700 text-sm" style="color: #e8e4df;">Education</p>
+        <p class="text-xs mt-1" style="color: rgba(232,228,223,0.5);">B.Tech Information Technology</p>
+       </div>
+       <div class="p-5 rounded-xl" style="background: rgba(201,240,107,0.04); border: 1px solid rgba(201,240,107,0.1);"><i data-lucide="cpu" style="width:24px;height:24px;color:#c9f06b;" class="mb-3"></i>
+        <p class="font-display font-700 text-sm" style="color: #e8e4df;">Focus</p>
+        <p class="text-xs mt-1" style="color: rgba(232,228,223,0.5);">Embedded Systems &amp; IoT</p>
+       </div>
+       <div class="p-5 rounded-xl" style="background: rgba(201,240,107,0.04); border: 1px solid rgba(201,240,107,0.1);"><i data-lucide="map-pin" style="width:24px;height:24px;color:#c9f06b;" class="mb-3"></i>
+        <p class="font-display font-700 text-sm" style="color: #e8e4df;">Location</p>
+        <p class="text-xs mt-1" style="color: rgba(232,228,223,0.5);">Nadiad , Gujarat</p>
+       </div>
+       <div class="p-5 rounded-xl" style="background: rgba(201,240,107,0.04); border: 1px solid rgba(201,240,107,0.1);"><i data-lucide="heart" style="width:24px;height:24px;color:#c9f06b;" class="mb-3"></i>
+        <p class="font-display font-700 text-sm" style="color: #e8e4df;">Interests</p>
+        <p class="text-xs mt-1" style="color: rgba(232,228,223,0.5);">Robotics and Web Development</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Skills Section -->
+   <section id="skills" class="section-reveal px-6 py-24" style="background: #0a0a0f;">
+    <div class="max-w-4xl mx-auto">
+     <div class="flex items-center gap-3 mb-2"><i data-lucide="zap" style="width:18px;height:18px;color:#c9f06b;"></i>
+      <p class="font-display text-sm tracking-widest uppercase" style="color: #c9f06b;">Skills</p>
+     </div>
+     <h2 class="font-display font-800 text-3xl md:text-5xl mb-12" style="color: #e8e4df;">Technical toolkit.</h2>
+     <div class="grid md:grid-cols-2 gap-x-12 gap-y-6" id="skills-container"><!-- Skills rendered by JS -->
+     </div>
+     <div class="mt-14">
+      <p class="font-display text-sm tracking-widest uppercase mb-6" style="color: rgba(232,228,223,0.4);">Also proficient in</p>
+      <div class="flex flex-wrap gap-3" id="tags-container"></div>
+     </div>
+    </div>
+   </section><!-- Projects Section -->
+   <section id="projects" class="section-reveal px-6 py-24" style="background: #0e0e14;">
+    <div class="max-w-5xl mx-auto">
+     <div class="flex items-center gap-3 mb-2"><i data-lucide="layers" style="width:18px;height:18px;color:#c9f06b;"></i>
+      <p class="font-display text-sm tracking-widest uppercase" style="color: #c9f06b;">Projects</p>
+     </div>
+     <h2 class="font-display font-800 text-3xl md:text-5xl mb-12" style="color: #e8e4df;">Selected work.</h2>
+     <div class="grid md:grid-cols-2 gap-6" id="projects-container"></div>
+    </div>
+   </section><!-- Resume Section -->
+   <section id="resume" class="section-reveal px-6 py-24" style="background: #0a0a0f;">
+    <div class="max-w-4xl mx-auto text-center">
+     <div class="flex items-center justify-center gap-3 mb-2"><i data-lucide="file-text" style="width:18px;height:18px;color:#c9f06b;"></i>
+      <p class="font-display text-sm tracking-widest uppercase" style="color: #c9f06b;">Resume</p>
+     </div>
+     <h2 class="font-display font-800 text-3xl md:text-5xl mb-6" style="color: #e8e4df;">Get my CV.</h2>
+     <p class="text-base mb-10 mx-auto" style="color: rgba(232,228,223,0.5); max-width: 500px;">Interested in working together? Download my full resume for a detailed look at my experience, education, and skills.</p>
+     <div class="inline-flex flex-col sm:flex-row gap-4"><button id="download-btn" href="Bhavyacv.pdf" download class="font-display font-600 text-sm px-8 py-4 rounded-full inline-flex items-center gap-3 transition-all duration-300 hover:scale-105" style="background: #c9f06b; color: #0a0a0f;"> <i data-lucide="download" style="width:18px;height:18px;"></i> Download CV (PDF) </button>
+     </div>
+     <p class="text-xs mt-4" style="color: rgba(232,228,223,0.3);">PDF • Last updated March 2025</p><!-- Timeline -->
+     <div class="mt-16 text-left max-w-2xl mx-auto">
+      <p class="font-display font-700 text-lg mb-8" style="color: #e8e4df;">Experience Timeline</p>
+      <div class="space-y-0" id="timeline-container"></div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="section-reveal px-6 py-24" style="background: #0e0e14;">
+    <div class="max-w-4xl mx-auto">
+     <div class="flex items-center gap-3 mb-2"><i data-lucide="send" style="width:18px;height:18px;color:#c9f06b;"></i>
+      <p class="font-display text-sm tracking-widest uppercase" style="color: #c9f06b;">Contact</p>
+     </div>
+     <h2 class="font-display font-800 text-3xl md:text-5xl mb-10" style="color: #e8e4df;">Let's connect.</h2>
+     <div class="grid md:grid-cols-2 gap-10">
+      <div>
+       <p class="text-base leading-relaxed mb-8" style="color: rgba(232,228,223,0.65);">I'm always open to discussing new projects, creative ideas, or opportunities to be part of something exciting.</p>
+       <div class="space-y-5"><a id="contact-email-link" href="mailto:bhavya09921@gmail.com" class="flex items-center gap-4 group">
+         <div class="w-12 h-12 rounded-xl flex items-center justify-center transition-colors" style="background: rgba(201,240,107,0.08); border: 1px solid rgba(201,240,107,0.15);"><i data-lucide="mail" style="width:20px;height:20px;color:#c9f06b;"></i>
+         </div>
+         <div>
+          <p class="font-display text-xs uppercase tracking-wider" style="color: rgba(232,228,223,0.4);">Email</p>
+          <p id="contact-email-text" class="text-sm" style="color: #e8e4df;">bhavya09921@gmail.com</p>
+         </div></a>
+        <div class="flex items-center gap-4">
+         <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: rgba(201,240,107,0.08); border: 1px solid rgba(201,240,107,0.15);"><i data-lucide="phone" style="width:20px;height:20px;color:#c9f06b;"></i>
+         </div>
+         <div>
+          <p class="font-display text-xs uppercase tracking-wider" style="color: rgba(232,228,223,0.4);">Phone</p>
+          <p id="contact-phone-text" class="text-sm" style="color: #e8e4df;">+91 63525 1****</p>
+         </div>
+        </div>
+       </div>
+       <div class="flex gap-3 mt-8"><a href="https://github.com/Boombro007" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl flex items-center justify-center transition-colors" style="background: rgba(201,240,107,0.08); border: 1px solid rgba(201,240,107,0.15); color: #c9f06b;" aria-label="GitHub"> <i data-lucide="github" style="width:18px;height:18px;"></i> </a> <a href="https://www.linkedin.com/in/bhavya-patel-21150137a/" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl flex items-center justify-center transition-colors" style="background: rgba(201,240,107,0.08); border: 1px solid rgba(201,240,107,0.15); color: #c9f06b;" aria-label="LinkedIn"> <i data-lucide="linkedin" style="width:18px;height:18px;"></i> </a> <a href="#" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl flex items-center justify-center transition-colors" style="background: rgba(201,240,107,0.08); border: 1px solid rgba(201,240,107,0.15); color: #c9f06b;" aria-label="Twitter"> <i data-lucide="twitter" style="width:18px;height:18px;"></i> </a>
+       </div>
+      </div>
+      <form id="contact-form" class="space-y-4">
+       <div><label for="form-name" class="font-display text-xs uppercase tracking-wider block mb-2" style="color: rgba(232,228,223,0.4);">Name</label> <input id="form-name" type="text" class="w-full px-4 py-3 rounded-xl text-sm outline-none transition-colors focus:ring-2" style="background: rgba(201,240,107,0.04); border: 1px solid rgba(201,240,107,0.1); color: #e8e4df; --tw-ring-color: rgba(201,240,107,0.3);" placeholder="Your name">
+       </div>
+       <div><label for="form-email" class="font-display text-xs uppercase tracking-wider block mb-2" style="color: rgba(232,228,223,0.4);">Email</label> <input id="form-email" type="email" class="w-full px-4 py-3 rounded-xl text-sm outline-none transition-colors focus:ring-2" style="background: rgba(201,240,107,0.04); border: 1px solid rgba(201,240,107,0.1); color: #e8e4df; --tw-ring-color: rgba(201,240,107,0.3);" placeholder="your@email.com">
+       </div>
+       <div><label for="form-message" class="font-display text-xs uppercase tracking-wider block mb-2" style="color: rgba(232,228,223,0.4);">Message</label> <textarea id="form-message" rows="4" class="w-full px-4 py-3 rounded-xl text-sm outline-none transition-colors resize-none focus:ring-2" style="background: rgba(201,240,107,0.04); border: 1px solid rgba(201,240,107,0.1); color: #e8e4df; --tw-ring-color: rgba(201,240,107,0.3);" placeholder="Your message..."></textarea>
+       </div><button type="submit" class="w-full font-display font-600 text-sm px-6 py-3 rounded-full transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2" style="background: #c9f06b; color: #0a0a0f;"> <i data-lucide="send" style="width:16px;height:16px;"></i> Send Message </button>
+       <div id="form-feedback" class="hidden text-center text-sm py-2 rounded-lg font-display"></div>
+      </form>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="px-6 py-10" style="background: #0a0a0f; border-top: 1px solid rgba(232,228,223,0.06);">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+     <p class="font-display font-700 text-sm" style="color: rgba(232,228,223,0.4);">© 2026 <span id="footer-name">Bhavya Patel</span>. All rights reserved.</p>
+     <div class="flex items-center gap-6"><a href="#home" class="font-display text-xs tracking-wider" style="color: rgba(232,228,223,0.3);">Back to top ↑</a>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Data
+    const skills = [
+      { name: 'C / C++', level: 90, icon: 'code-2' },
+      { name: 'Arduino', level: 85, icon: 'cpu' },
+      { name: 'ESP32 / IoT', level: 80, icon: 'wifi' },
+      { name: 'Electronics', level: 75, icon: 'circuit-board' },
+      { name: 'HTML5 / CSS3', level: 75, icon: 'web' },
+      { name: 'Problem Solving', level: 90, icon: 'lightbulb' },
+    ];
+
+    const tags = ['Git',  'PCB Design',  'Soldering', 'CAD', 'REST APIs'];
+
+    const projects = [
+      {
+        title: 'ESP32 Home Security System',
+        desc: 'Real-time motion detection and alerting system using ESP32, PIR sensors, and a custom mobile dashboard. Features encrypted MQTT communication and cloud logging.',
+        tags: ['ESP32', 'IoT', 'Security'],
+        color: '#c9f06b',
+        icon: 'shield'
+      },
+
+      {
+        title: 'Fire Detector & Smoke Detector',
+        desc: 'Automated Somke and fire detector that help to prevent fire cautions and with mobile notifications.',
+        tags: ['Arduino', 'Buzzer', 'Sensors'],
+        color: '#f0c96b',
+        icon: 'leaf'
+      }
+    ];
+
+    const timeline = [
+      { year: '2023', title: '10th Passed', place: 'The Excellent English Medium School', desc: 'Developed my first Step Towards my goals and got intrest in AI' },
+      { year: '2025', title: '12th Passed', place: 'Shri R.A.Patel Gobal English Medium School', desc: 'Just Reached at my peak for the thing I was intrested'},
+      { year: '2022', title: 'Started B.Tech Information Technology', place: 'Dharamsinh Desai University', desc: 'Got at my Goal spot in Information Technology' },
+    ];
+
+    // Render skills
+    const sc = document.getElementById('skills-container');
+    skills.forEach(s => {
+      sc.innerHTML += `
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="${s.icon}" style="width:14px;height:14px;color:#c9f06b;"></i>
+              <span class="font-display font-600 text-sm" style="color:#e8e4df;">${s.name}</span>
+            </div>
+            <span class="font-display text-xs" style="color:rgba(232,228,223,0.4);">${s.level}%</span>
+          </div>
+          <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(201,240,107,0.1);">
+            <div class="skill-bar-fill h-full rounded-full" style="--bar-width:${s.level}%;background:#c9f06b;"></div>
+          </div>
+        </div>`;
+    });
+
+    // Render tags
+    const tc = document.getElementById('tags-container');
+    tags.forEach(t => {
+      tc.innerHTML += `<span class="font-display text-xs px-3 py-1.5 rounded-full" style="background:rgba(201,240,107,0.06);border:1px solid rgba(201,240,107,0.12);color:rgba(232,228,223,0.6);">${t}</span>`;
+    });
+
+    // Render projects
+    const pc = document.getElementById('projects-container');
+    projects.forEach(p => {
+      pc.innerHTML += `
+        <div class="project-card rounded-2xl overflow-hidden" style="background:#161620;border:1px solid rgba(232,228,223,0.06);">
+          <div class="h-40 flex items-center justify-center" style="background:linear-gradient(135deg, ${p.color}15, ${p.color}05);">
+            <i data-lucide="${p.icon}" style="width:48px;height:48px;color:${p.color};opacity:0.6;"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-700 text-lg mb-2" style="color:#e8e4df;">${p.title}</h3>
+            <p class="text-sm leading-relaxed mb-4" style="color:rgba(232,228,223,0.5);">${p.desc}</p>
+            <div class="flex flex-wrap gap-2">
+              ${p.tags.map(t => `<span class="font-display text-xs px-2 py-1 rounded" style="background:${p.color}12;border:1px solid ${p.color}25;color:${p.color};">${t}</span>`).join('')}
+            </div>
+          </div>
+        </div>`;
+    });
+
+    // Render timeline
+    const tlc = document.getElementById('timeline-container');
+    timeline.forEach((t, i) => {
+      tlc.innerHTML += `
+        <div class="flex gap-6 ${i < timeline.length - 1 ? 'pb-8' : ''}">
+          <div class="flex flex-col items-center">
+            <div class="w-3 h-3 rounded-full flex-shrink-0" style="background:#c9f06b;"></div>
+            ${i < timeline.length - 1 ? '<div class="w-px flex-1" style="background:rgba(201,240,107,0.15);"></div>' : ''}
+          </div>
+          <div class="pb-2">
+            <span class="font-display text-xs tracking-wider" style="color:#c9f06b;">${t.year}</span>
+            <h4 class="font-display font-700 text-sm mt-1" style="color:#e8e4df;">${t.title}</h4>
+            <p class="text-xs" style="color:rgba(232,228,223,0.4);">${t.place} — ${t.desc}</p>
+          </div>
+        </div>`;
+    });
+
+    // Mobile menu
+    document.getElementById('mobile-toggle').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('#mobile-menu a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+    });
+
+    // Nav links highlight
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.style.setProperty('--after-bg', '#c9f06b');
+    });
+    const style = document.createElement('style');
+    style.textContent = '.nav-link::after { background: #c9f06b; }';
+    document.head.appendChild(style);
+
+    // Contact form
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fb = document.getElementById('form-feedback');
+      fb.textContent = '✓ Message sent! (Demo)';
+      fb.style.color = '#c9f06b';
+      fb.style.background = 'rgba(201,240,107,0.08)';
+      fb.classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => fb.classList.add('hidden'), 3000);
+    });
+
+    // Download CV demo
+    document.getElementById('download-btn').addEventListener('click', () => {
+      const fb = document.getElementById('form-feedback');
+      // Demo: show message since no real PDF exists
+      const btn = document.getElementById('download-btn');
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<i data-lucide="check" style="width:18px;height:18px;"></i> Demo — No PDF attached';
+      btn.style.opacity = '0.7';
+      setTimeout(() => { btn.innerHTML = orig; btn.style.opacity = '1'; lucide.createIcons(); }, 2000);
+    });
+
+    // Intersection Observer for reveals and skill bars
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => bar.classList.add('active'));
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.section-reveal').forEach(s => observer.observe(s));
+
+    lucide.createIcons();
+
+    // Element SDK
+    const defaultConfig = {
+      hero_name: 'Bhavya Patel',
+      hero_tagline: 'Building the bridge between hardware and software.',
+      hero_intro: 'Information Technology student passionate about embedded systems, IoT, and creating elegant solutions to real-world problems.',
+      about_text: "I'm a Information Technology student with a deep fascination for the intersection of software and hardware. From programming microcontrollers to designing home automation systems, I thrive on turning ideas into tangible, working prototypes. My journey started with blinking an LED on an Arduino — and I never looked back.",
+      contact_email: 'bhavya09921@gmail.com',
+      contact_phone: '+91 63525 1****',
+      background_color: '#0a0a0f',
+      surface_color: '#0e0e14',
+      text_color: '#e8e4df',
+      accent_color: '#c9f06b',
+      card_color: '#161620',
+      font_family: 'Syne',
+      font_size: 16
+    };
+
+    function applyConfig(config) {
+      const c = { ...defaultConfig, ...config };
+
+      document.getElementById('hero-name').innerHTML = c.hero_name.replace(' ', '<br>');
+      document.getElementById('hero-tagline').textContent = c.hero_tagline;
+      document.getElementById('hero-intro').textContent = c.hero_intro;
+      document.getElementById('about-text').textContent = c.about_text;
+      document.getElementById('contact-email-text').textContent = c.contact_email;
+      document.getElementById('contact-email-link').href = 'mailto:' + c.contact_email;
+      document.getElementById('contact-phone-text').textContent = c.contact_phone;
+      document.getElementById('footer-name').textContent = c.hero_name;
+
+      const initials = c.hero_name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+      document.getElementById('nav-name').textContent = initials.length > 1 ? initials[0] + '.' + initials[1] : initials;
+
+      // Colors
+      const bg = c.background_color;
+      const sf = c.surface_color;
+      const tx = c.text_color;
+      const ac = c.accent_color;
+      const cd = c.card_color;
+
+      document.getElementById('app-wrapper').style.background = bg;
+      document.getElementById('app-wrapper').style.color = tx;
+
+      document.querySelectorAll('[data-bg="surface"]').forEach(el => el.style.background = sf);
+
+      // Font
+      const ff = c.font_family + ', sans-serif';
+      document.querySelectorAll('.font-display').forEach(el => el.style.fontFamily = ff);
+
+      const bs = c.font_size;
+      document.getElementById('hero-intro').style.fontSize = bs + 'px';
+      document.getElementById('about-text').style.fontSize = bs + 'px';
+    }
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => applyConfig(config),
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+          { get: () => config.card_color || defaultConfig.card_color, set: (v) => { config.card_color = v; window.elementSdk.setConfig({ card_color: v }); } },
+        ],
+        borderables: [],
+        fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+        fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } },
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['hero_name', config.hero_name || defaultConfig.hero_name],
+        ['hero_tagline', config.hero_tagline || defaultConfig.hero_tagline],
+        ['hero_intro', config.hero_intro || defaultConfig.hero_intro],
+        ['about_text', config.about_text || defaultConfig.about_text],
+        ['contact_email', config.contact_email || defaultConfig.contact_email],
+        ['contact_phone', config.contact_phone || defaultConfig.contact_phone],
+      ])
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ea82ef7a6a33a87',t:'MTc3NTg5MTU1Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
